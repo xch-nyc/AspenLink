@@ -1,0 +1,11 @@
+{
+  "name": "@aspenlink/evm",
+  "version": "0.0.0",
+  "description": "Reserved for AspenLink: open, self-hostable wallet connections over Nostr. WalletConnect-compatible, Chia first. Not yet released.",
+  "license": "(MIT OR Apache-2.0)",
+  "homepage": "https://www.aspenlink.io",
+  "repository": {"type": "git", "url": "git+https://github.com/xch-nyc/AspenLink.git"},
+  "keywords": ["aspenlink", "wallet", "walletconnect", "nostr", "chia", "dapp"],
+  "main": "index.js",
+  "files": ["index.js", "README.md"]
+}

@@ -1,0 +1,5 @@
+Contact: mailto:security@aspenlink.io
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en
+Canonical: https://www.aspenlink.io/.well-known/security.txt
+Policy: https://github.com/xch-nyc/AspenLink/security/policy

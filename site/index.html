@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AspenLink: open, self-hostable wallet connections</title>
+<meta name="description" content="AspenLink connects dApps to wallets over end-to-end encrypted Nostr relays. Open, self-hostable and WalletConnect-compatible. Chia first, chain-neutral.">
+<link rel="canonical" href="https://www.aspenlink.io/">
+<meta property="og:title" content="AspenLink">
+<meta property="og:description" content="Open, self-hostable wallet connections. WalletConnect-compatible.">
+<meta property="og:url" content="https://www.aspenlink.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3d2e'/%3E%3Cpath d='M16 5c-4 5-6 9-6 13a6 6 0 0 0 12 0c0-4-2-8-6-13z' fill='%237fd67a'/%3E%3Cpath d='M16 12v15' stroke='%230f3d2e' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f8f3; --ink: #14251c; --muted: #4d6357; --leaf: #2f8f4e; --leaf-soft: #e3f1df;
+    --bark: #0f3d2e; --line: #d6e2d2; --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0c1511; --ink: #e6efe7; --muted: #9db3a4; --leaf: #7fd67a; --leaf-soft: #15261d;
+            --bark: #0f3d2e; --line: #23372b; --card: #111d17; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  a { color: var(--leaf); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 72px 0 40px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; letter-spacing: .2px; }
+  .brand svg { width: 36px; height: 36px; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 28px 0 16px; letter-spacing: -.5px; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 640px; }
+  .status { display: inline-block; margin-top: 20px; padding: 4px 12px; border-radius: 999px; background: var(--leaf-soft); color: var(--leaf); font-size: 14px; font-weight: 600; }
+  .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .btn.primary { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0c1511; } }
+  section { padding: 36px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .story { font-size: 18px; color: var(--muted); max-width: 680px; }
+  ul.links { padding-left: 20px; }
+  footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  code { font-size: .92em; background: var(--leaf-soft); padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f3d2e"/><path d="M16 5c-4 5-6 9-6 13a6 6 0 0 0 12 0c0-4-2-8-6-13z" fill="#7fd67a"/><path d="M16 12v15" stroke="#0f3d2e" stroke-width="1.6"/></svg>
+      AspenLink
+    </div>
+    <h1>Open, self-hostable wallet connections.</h1>
+    <p class="lede">AspenLink connects dApps to wallets over end-to-end encrypted Nostr relays that anyone can run. It is WalletConnect-compatible, so apps and wallets can switch in any order. Chia first, chain-neutral.</p>
+    <span class="status">Design phase: specs are public, nothing is production-ready yet</span>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/xch-nyc/AspenLink">Read the design on GitHub</a>
+      <a class="btn" href="https://github.com/xch-nyc/AspenLink/blob/main/docs/standards/profile-standard.md">Add your chain</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Why</h2>
+    <div class="grid">
+      <div class="card"><h3>No single point of failure</h3><p>Messages travel over several ordinary Nostr relays at once. No company or server is required.</p></div>
+      <div class="card"><h3>Reliable on phones</h3><p>Requests are stored until they expire, so a sleeping wallet catches up when it wakes.</p></div>
+      <div class="card"><h3>Observable</h3><p>Every node ships a dashboard and metrics: pairing success, delivery, latency, and why things failed.</p></div>
+      <div class="card"><h3>Cheap to run</h3><p>Run a relay for your own dApp for a few dollars a month, or use public ones.</p></div>
+      <div class="card"><h3>Fast when it can be</h3><p>Sessions upgrade to direct paths (extension, localhost, WebRTC) and fall back to relays.</p></div>
+      <div class="card"><h3>One SDK, every platform</h3><p>One Rust core with bindings for web, iOS, Android, Flutter and Rust/Tauri.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why an aspen</h2>
+    <p class="story">Pando, in Utah, looks like a forest of some 47,000 quaking aspens. It is one organism: every trunk shares a single root system. AspenLink is built the same way: many dApps and wallets, one shared network underneath.</p>
+  </section>
+
+  <section>
+    <h2>Chains</h2>
+    <p class="story"><strong>Chia</strong> is first-class: the profile is CHIP-0002 plus standard extensions. <strong>Ethereum and Base</strong> come next, with a wagmi connector so existing EVM dApps work unchanged. Any chain can add itself with a pull request under the <a href="https://github.com/xch-nyc/AspenLink/blob/main/docs/standards/profile-standard.md">AspenLink Profile Standard</a>.</p>
+  </section>
+
+  <section>
+    <h2>Built on open standards</h2>
+    <ul class="links">
+      <li><a href="https://github.com/ChainAgnostic">ChainAgnostic (CASA)</a>: chain and account IDs, multichain sessions, scoped requests.</li>
+      <li><a href="https://github.com/wallet-standard/wallet-standard">Wallet Standard</a>: a small core with chain-specific features.</li>
+      <li><a href="https://github.com/nostr-protocol/nips">Nostr</a>: signed events over interchangeable relays, NIP-44 encryption, NIP-46 and NIP-47 patterns.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Open source under MIT or Apache-2.0 · <a href="https://github.com/xch-nyc/AspenLink">GitHub</a> ·
+    <a href="mailto:hello@aspenlink.io">hello@aspenlink.io</a> ·
+    Security: <a href="mailto:security@aspenlink.io">security@aspenlink.io</a>
+  </footer>
+</div>
+</body>
+</html>
